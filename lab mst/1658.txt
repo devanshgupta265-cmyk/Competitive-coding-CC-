@@ -1,0 +1,42 @@
+class Solution {
+public:
+    int minOperations(vector<int>& nums, int x) {
+        int n = nums.size();
+        long long total = 0;
+        for (int i = 0; i < n; i++) {
+            total += nums[i];
+        }
+        if (total < x)
+            return -1;
+        int count = 0;
+        int a = 0;
+        int b = n - 1;
+        while (a <= b && x > 0) {
+            if (nums[b] <= x && nums[a] <= x) {
+                if (nums[a] >= nums[b]) {
+                    x -= nums[a];
+                    a++;
+                    count++;
+                } else {
+                    x -= nums[b];
+                    b--;
+                    count++;
+                }
+            } else if (nums[a] <= x) {
+                x -= nums[a];
+                a++;
+                count++;
+            } else if (nums[b] <= x) {
+                x -= nums[b];
+                b--;
+                count++;
+            } else {
+                break;
+            }
+        }
+        if (x == 0) {
+            return count;
+        }
+        return -1;
+    }
+};
